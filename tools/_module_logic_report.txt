@@ -1,0 +1,22 @@
+模块逻辑适配扫描报告（tools/module_logic_scan.py）
+==================================================================
+扫描自有源文件：524 个
+阻塞符号集（直接证据 + 唯一名传递）：95 个
+其中重名但含阻塞原语（硬证据，保留）：8 个（Loop Request RequestBlocks appendData appendDataWithTimeout enableVTMode run shutdown）
+
+[R1] 持 GIL 的阻塞调用（FAIL 级）：0 条
+
+[R2] 固定步长轮询（INFO 级，需人工定性）：11 条
+      application/Core/NeoLib.cpp:2335  RenameItemWithAnvil()
+      application/Core/NeoLib.cpp:2726  PlaceCommandBlock()
+      application/Core/VectorConsole.cpp:666  InputLoop()
+      application/Core/VectorConsole.cpp:763  ReaderLoop()
+      application/Network/ConnectInstance.cpp:532  ThreadHandle()
+      application/Network/raknet_wrapper.cpp:217  raknet_recv_thread_func()
+      application/Network/raknet_wrapper.cpp:314  raknet_recv_thread_func()
+      application/Python/engine.cpp:1876  open_container()
+      application/application.cpp:122  enableVTMode()
+      tools/event_pool_bench.cpp:136  runScenarioA()
+      tools/event_pool_bench.cpp:158  runScenarioB()
+
+结论：PASS（R1 = 0）

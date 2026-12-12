@@ -1,0 +1,7 @@
+=== CHECK: application/Python/engine.cpp
+engine.cpp
+=== OK: application/Python/engine.cpp
+=== CHECK: application/PythonAPI/PacketPython.cpp
+PacketPython.cpp
+=== OK: application/PythonAPI/PacketPython.cpp
+--- 结束：FAILED=0（明细见 E:/source_code/Vector_312/Vector/tools/_syntax_report.txt）

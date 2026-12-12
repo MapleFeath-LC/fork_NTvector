@@ -1,0 +1,26 @@
+Python API 面审计：.pyi 声明 <-> C 侧注册
+==========================================================================
+PythonRuntime 注册 23 个模块：_chacha, _client, _raknet, _websocket, aes, api_errors, client_instance, easy_utils, engine, fop, game_state, mod_log, nbt, neolib, packets, pkt, prism, rotor, setting, tan_lobby_game_clicpp_wrapper, tooldelta, tools, utility
+C 侧解析出 23 个模块定义；.pyi 23 个；注册且有 .pyi 23 个
+
+[engine]  C:application/Python/engine.cpp  (capi)
+     C 注册 68 个 / .pyi 62 函数 + 0 方法 + 1 类
+     -- B 实现未声明 (6): closeContainer, enchantViaScreen, getBlockNameByRuntimeId, itemStackMove, itemTransfer, setSlotExtra
+
+[prism]  C:application/Python/py_prism.cpp  (capi)
+     C 注册 43 个 / .pyi 34 函数 + 0 方法 + 0 类
+     -- B 实现未声明 (9): chat_offer, get_block_data, get_block_nbt, get_block_state, get_block_tile_safe, get_region_block_data, move_relative, sendwscmd_with_resp, set_block_state
+
+[setting]  C:application/Python/setting.cpp  (capi)
+     C 注册 7 个 / .pyi 6 函数 + 0 方法 + 0 类
+     -- B 实现未声明 (1): get_entity_id
+
+[tooldelta]  C:application/Python/py_tooldelta.cpp  (capi)
+     C 注册 41 个 / .pyi 39 函数 + 0 方法 + 0 类
+     -- B 实现未声明 (2): chat_offer, take_item_out_item_frame
+
+==========================================================================
+合计：A 声明未实现 0；B 实现未声明 18
+
+自检：C 侧 23 模块 / 393 函数；PyMethodDef 表 21 张；.pyi 23 模块 / 315 函数
+地板值：PASS（C 23 模块/393 函数；.pyi 23 模块/315 函数 均达下限）

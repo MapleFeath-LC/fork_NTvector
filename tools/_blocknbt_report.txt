@@ -1,0 +1,16 @@
+M48（方块 NBT 写入器）接线守门器报告
+========================================================================
+工程根: E:/source_code/Vector_312/Vector
+
+[ OK ] A 306/307 编号权威且旧宏已删（扫描产物 3）
+[ OK ] B 306 包头 varint + 坐标 3×WriteInt32（扫描产物 4）
+[ OK ] C 125 次序 page->page_count->position（扫描产物 3）
+[ OK ] D 90 filtered_structure_name + 共享 settings（扫描产物 3）
+[ OK ] E StructureSettings 单点化（132 与 90 共用）（扫描产物 3）
+[ OK ] F 56 NBT 根名为空串（扫描产物 1）
+[ OK ] G 六个根 shim 存在且指向真身（扫描产物 6）
+[ OK ] H 7 个 C API 定义 + 78/90/56/306 分派 + 回读（扫描产物 12）
+[ OK ] I Python 绑定 7 个（定义 + 方法表）（扫描产物 14）
+[ OK ] FLOOR 扫描产物合计 49 >= 20
+
+结论：PASS（real = 0）

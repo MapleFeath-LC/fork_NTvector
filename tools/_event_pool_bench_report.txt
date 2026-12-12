@@ -1,0 +1,34 @@
+=== 编译 ===
+event_pool_bench.cpp
+=== 编译退出码=0 ===
+=== 运行 ===
+==== EventWorkerPool 提交路径对照（第 79 轮）====
+池线程数 = 8   轮数 = 300   每轮静默 = 2ms
+被测：真身 application/Python/EventWorkerPool.h
+
+---- N = 1 个监听者 ----
+  A 逐次 submit  x1   中位数   3700 ns   均值   4729 ns   P90   7900 ns
+  B submitBatch  x1    中位数   4900 ns   均值   6892 ns   P90   9600 ns
+  提交开销变化：0.76x（B 未更快，差 1200 ns）
+  执行计数校验：got=600 expect=600  A 跑完=是  B 跑完=是  [ OK ]
+
+---- N = 2 个监听者 ----
+  A 逐次 submit  x2   中位数   6100 ns   均值   7521 ns   P90  12400 ns
+  B submitBatch  x1    中位数   4600 ns   均值   5984 ns   P90   9100 ns
+  提交开销下降：1.33x（每批省 1500 ns）
+  执行计数校验：got=1200 expect=1200  A 跑完=是  B 跑完=是  [ OK ]
+
+---- N = 4 个监听者 ----
+  A 逐次 submit  x4   中位数  11600 ns   均值  14225 ns   P90  21800 ns
+  B submitBatch  x1    中位数   5000 ns   均值   6022 ns   P90  10500 ns
+  提交开销下降：2.32x（每批省 6600 ns）
+  执行计数校验：got=2400 expect=2400  A 跑完=是  B 跑完=是  [ OK ]
+
+---- N = 8 个监听者 ----
+  A 逐次 submit  x8   中位数  20200 ns   均值  27188 ns   P90  49400 ns
+  B submitBatch  x1    中位数   5900 ns   均值   7611 ns   P90  11900 ns
+  提交开销下降：3.42x（每批省 14300 ns）
+  执行计数校验：got=4800 expect=4800  A 跑完=是  B 跑完=是  [ OK ]
+
+==== 合计期望执行 9000 次，退出码 = 0 ====
+=== 运行退出码=0 ===

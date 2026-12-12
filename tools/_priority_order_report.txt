@@ -1,0 +1,17 @@
+=== 编译 ===
+priority_order_test.cpp
+=== 编译退出码=0 ===
+=== 运行 ===
+=== 事件优先级降序派发 对照实验（M16 方案 A）===
+  PASS  C0 降序 + 组内保序                                  
+  PASS  C1 同 priority 组内 = 注册顺序                     
+  PASS  C2 单 priority 退化为注册顺序                     
+  PASS  C3 空注册表：返回 false 且清空 dst              
+  PASS  C4 负优先级排在最末                               
+  PASS  C5 重复注册条目数 = 注册次数（不去重）    
+  PASS  C6 随机语料 200 轮 × 4 包ID 与参考模型一致  
+  PASS  C7 反例：升序实现 != 参考模型（证明前面不是恒真）
+  PASS  C8 不同包 ID 的注册表互不串扰                  
+
+TOTAL=9 PASS=9 FAIL=0
+=== 运行退出码=0 ===

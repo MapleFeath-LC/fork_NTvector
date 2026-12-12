@@ -1,0 +1,5 @@
+扫描源文件 = 1 个 | 位置写入点 = 6 处 | 推送点 = 2 处 | 白名单命中 = 4 处 | FAIL = 0 处
+  OK   Core/CallbackManager.cpp:381  白名单（服务端发起）：onStartGame() - 位置来自 start_game，是登录那一刻服务端自己的值；随后由插件按需推送
+  OK   Core/CallbackManager.cpp:462  白名单（服务端发起）：onStartGameEvent() - 同上（未注册的备份实现，形状与 onStartGame 一致）
+  OK   Core/CallbackManager.cpp:1067  白名单（服务端发起）：onIDCorrectPlayerMovePrediction() - 本包是服务端对我方预测位置的权威校正值，无需回推
+  OK   Core/CallbackManager.cpp:1418  白名单（服务端发起）：onChangeDimension() - 本包就是服务端宣告「你在新维度的新坐标」，它本来就知道我方在哪

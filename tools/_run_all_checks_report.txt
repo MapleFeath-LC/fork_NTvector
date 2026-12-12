@@ -1,0 +1,56 @@
+==== L3 全量回归 ====
+Sun Oct  4 14:54:39     2026
+
+---- 1. 守门器（只看退出码）----
+  [ OK ] _audit_blocknbt  selftest=0 real=0
+  [ OK ] _audit_client_state  selftest=0 real=0
+  [ OK ] _audit_compress  selftest=0 real=0
+  [ OK ] _audit_crash  selftest=0 real=0
+  [ OK ] _audit_crypto  selftest=0 real=0
+  [BAD ] _audit_doclinks  selftest=0 real=1   (log: C:\Users\Admin\AppData\Local\Temp/l3_logs/_audit_doclinks.*.log)
+  [ OK ] _audit_event_dispatch  selftest=0 real=0
+  [ OK ] _audit_fly  selftest=0 real=0
+  [ OK ] _audit_inflate  selftest=0 real=0
+  [ OK ] _audit_loading_screen  selftest=0 real=0
+  [ OK ] _audit_mspt  selftest=0 real=0
+  [ OK ] _audit_neolib_api  selftest=0 real=0
+  [ OK ] _audit_pktids  selftest=0 real=0
+  [ OK ] _audit_pos_sync  selftest=0 real=0
+  [ OK ] _audit_priority  selftest=0 real=0
+  [ OK ] _audit_pyapi  selftest=0 real=0
+  [ OK ] _audit_pybuf_len  selftest=0 real=0
+  [ OK ] _audit_pyfunc  selftest=0 real=0
+  [ OK ] _audit_quit  selftest=0 real=0
+  [ OK ] _audit_rootshim  selftest=0 real=0
+  [ OK ] _audit_stream  selftest=0 real=0
+  [ OK ] _audit_structreq  selftest=0 real=0
+  [ OK ] _audit_tps  selftest=0 real=0
+  [ OK ] _audit_vcxproj_reg  selftest=0 real=0
+  [ OK ] _audit_wiring  selftest=0 real=0
+  [ OK ] _audit_world_entity  selftest=0 real=0
+  守门器小计：OK=25 BAD=1
+
+---- 2. 对照实验 / 测试脚本 ----
+  [ OK ] _fly_wire_test.sh
+  [ OK ] aes_frame_test.sh
+  [ OK ] binary_endian_test.sh
+  [ OK ] block_nbt_test.sh
+  [ OK ] client_state_parse_test.sh
+  [ OK ] compress_algo_test.sh
+  [ OK ] easyutils_guard_test.sh
+  [ OK ] inflate_bomb_test.sh
+  [ OK ] md5token_len_test.sh
+  [ OK ] msgpack_depth_test.sh
+  [ OK ] mspt_quit_test.sh
+  [ OK ] packet_wire_test.sh
+  [ OK ] packetbuffer_cap_test.sh
+  [ OK ] pkt_unpack_bounds_test.sh
+  [ OK ] priority_order_test.sh
+  [ OK ] raw_text_test.sh
+  [ OK ] set_actor_data_test.sh
+  [ OK ] stream_frames_test.sh
+  [ OK ] structure_nbt_test.sh
+  [ OK ] subchunk_codec_test.sh
+  测试脚本小计：OK=20 BAD=0
+
+---- 3. ctest ----

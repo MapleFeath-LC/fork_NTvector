@@ -1,0 +1,24 @@
+NeoLib C API 桥完整性守门器报告
+========================================================================
+头文件: E:/source_code/Vector_312/Vector\application\Core\NeoLib.h
+实现  : E:/source_code/Vector_312/Vector\application\Core\NeoLib.cpp
+
+扫描面：声明 161 个 / 定义 161 个（其中宏生成 16 个）（地板 140）
+
+[A] 头里有声明、cpp 无定义 : 0
+[B] cpp 有定义、头里无声明 : 0
+[C] 非白名单 warn_once 占位 : 0
+[D] 纯空桩（仅一条 return 常量）: 0
+[E] 扫描面地板 : OK
+
+白名单（允许残留的 warn_once）：
+  * send_raw_packet —— 不是占位：这是 SendGamePacket 家族对「packetID 越界(>255)」的**参数校验**告警，与「功能未实现」无关。函数本身有完整实现。
+
+白名单（允许「只 return 常量」的函数体）：
+  * OmegaAPIVersion —— 返回 115 = neomega Core C API 的版本号（上游 c_api/main.go 也是硬编码常量），「返回常量」正是它的契约，不是未实现。
+
+宏生成（ABILITY_GETTER / ABILITY_SETTER，属于实现）：16 个
+
+M25 目标：C 类白名单里除 send_raw_packet（参数校验）外应保持为空。
+
+结论：PASS（real = 0）

@@ -1,0 +1,66 @@
+协议 JSON 包数: 224   最大 ID: 331
+PacketBase.h ID 宏数: 225   最大 ID: 312
+
+== A. 我方有宏、JSON 里该 ID 不存在 ==
+   ID 71   IDItemFrameDropItem
+   ID 127  IDAddEntity
+   ID 128  IDRemoveEntity
+   ID 200  IDPyRpc
+   ID 201  IDChangeModel
+   ID 202  IDStoreBuySucc
+   ID 203  IDNeteaseJson
+   ID 204  IDChangeModelTexture
+   ID 205  IDChangeModelOffset
+   ID 206  IDChangeModelBind
+   ID 207  IDHungerAttr
+   ID 208  IDSetDimensionLocalTime
+   ID 209  IDWithdrawFurnaceXp
+   ID 210  IDSetDimensionLocalWeather
+   ID 223  IDCustomV1
+   ID 224  IDCombine
+   ID 225  IDVConnection
+   ID 226  IDTransport
+   ID 227  IDCustomV2
+   ID 228  IDConfirmSkin
+   ID 229  IDTransportNoCompress
+   ID 230  IDMobEffectV2
+   ID 231  IDMobBlockActorChanged
+   ID 232  IDChangeActorMotion
+   ID 233  IDAnimateEmoteEntity
+   小计 25
+
+== B. 号相同但名字对不上（需人判语义是否漂移） ==
+   ID 20   IDPassengerJump                        JSON=rider_jump
+   ID 24   IDLevelSoundEventV1                    JSON=level_sound_event_old
+   ID 32   IDMobArmourEquipment                   JSON=mob_armor_equipment
+   ID 38   IDHurtArmour                           JSON=hurt_armor
+   ID 89   IDAddBehaviourTree                     JSON=add_behavior_tree
+   ID 95   IDAutomationClientConnect              JSON=initiate_web_socket_connection
+   ID 113  IDSetLocalPlayerAsInitialised          JSON=set_local_player_as_initialized
+   ID 132  IDStructureTemplateDataRequest         JSON=structure_template_data_export_request
+   ID 133  IDStructureTemplateDataResponse        JSON=structure_template_data_export_response
+   ID 149  IDPlayerArmourDamage                   JSON=player_armor_damage
+   ID 153  IDPositionTrackingDBServerBroadcast    JSON=position_tracking_db_broadcast
+   ID 154  IDPositionTrackingDBClientRequest      JSON=position_tracking_db_request
+   ID 162  IDItemComponent                        JSON=item_registry
+   ID 170  IDEducationResourceURI                 JSON=edu_uri_resource_packet
+   ID 301  IDCompressedBiomeDefinitionList        JSON=compressed_biome_definitions
+   ID 306  IDContainerSetSlot                     JSON=toggle_crafter_slot_request
+   ID 307  IDSkillActivation                      JSON=set_player_inventory_options
+   小计 17
+
+== C. JSON 有、我方 ID 宏表里缺失的号 ==
+   16(server_post_move), 126(video_stream_connect), 134(update_block_properties), 308(set_hud), 309(award_achievement), 310(clientbound_close_form), 313(jigsaw_structure_data), 314(current_structure_feature), 315(serverbound_diagnostics), 316(camera_aim_assist), 317(container_registry_cleanup), 318(movement_effect), 319(set_movement_authority), 320(camera_aim_assist_presets), 321(client_camera_aim_assist), 322(client_movement_prediction_sync), 323(update_client_options), 324(player_video_capture), 325(player_update_entity_overrides), 326(player_location), 327(clientbound_controls_scheme), 328(server_script_debug_drawer), 329(serverbound_pack_setting_change), 331(graphics_override_parameter)
+
+== D. 关键包 ID 抽样核对 ==
+   ID 113  JSON=set_local_player_as_initialized            我方=IDSetLocalPlayerAsInitialised
+   ID 162  JSON=item_registry                              我方=IDItemComponent
+   ID 308  JSON=set_hud                                    我方=(无)
+   ID 70   JSON=chunk_radius_update                        我方=IDChunkRadiusUpdated
+   ID 7    JSON=resource_pack_stack                        我方=IDResourcePackStack
+   ID 119  JSON=available_entity_identifiers               我方=IDAvailableActorIdentifiers
+   ID 58   JSON=level_chunk                                我方=IDLevelChunk
+   ID 136  JSON=client_cache_miss_response                 我方=IDClientCacheMissResponse
+   ID 129  JSON=client_cache_status                        我方=IDClientCacheStatus
+   ID 184  JSON=request_ability                            我方=IDRequestAbility
+   ID 144  JSON=player_auth_input                          我方=IDPlayerAuthInput

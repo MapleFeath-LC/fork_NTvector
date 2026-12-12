@@ -1,0 +1,40 @@
+=== 编译 ===
+compress_algo_test.cpp
+_stubs.cpp
+�������ɴ���...
+���ڱ���...
+adler32.c
+crc32.c
+inflate.c
+inftrees.c
+inffast.c
+deflate.c
+trees.c
+zutil.c
+�������ɴ���...
+=== 编译退出码=0 ===
+=== 运行 ===
+================================================================
+压缩算法对照实验（M6：None 0xffff / Snappy 1）
+================================================================
+
+[None 0xffff]
+  PASS  [1] None 往返一致（透传）                        in=4096 out=4096
+  PASS  [2] None 空输入 -> 空输出                          
+  PASS  [3] None 超上限负载 -> 解压侧拒绝              size=16777217 / limit=16777216
+
+[Snappy 1]
+  PASS  [4] Snappy 往返一致（随机负载）                in=8192 packed=8197
+  PASS  [5] Snappy 往返一致（高重复负载）             in=16384 packed=788
+  PASS  [6] Snappy 压缩率证明 LZ77 匹配器在工作       ratio=0.0481 (必须 <0.5)
+  PASS  [7] Snappy 空输入 -> 空输出                        
+  PASS  [8] Snappy 各档长度往返一致                      12 档全通过
+  PASS  [9] Snappy 长匹配（>64 字节重复段）往返一致 in=4104 packed=204
+  PASS  [10] 独立参考解码器交叉验证（防自产自销） 5 档全通过
+  PASS  [11] Snappy 长度前缀谎报(2MiB) -> 拒绝           
+  PASS  [12] Snappy 截断流 -> 拒绝或不等于原文        
+  PASS  [13] Snappy 非法 offset(0) -> 拒绝                   
+
+----------------------------------------------------------------
+FAIL=0
+=== 运行退出码=0 ===

@@ -1,0 +1,10 @@
+白名单（唯一允许发加载屏包的位置）：
+    Core/CallbackManager.cpp -> onChangeDimension, onItemRegistry, tryFinaliseSpawn
+
+扫描源文件 = 447 个 | 命中构造点 = 4 处 | 白名单内 = 4 处 | FAIL = 0 处
+  OK   Core/CallbackManager.cpp:303  白名单内发包点 onItemRegistry() 发 start
+  OK   Core/CallbackManager.cpp:341  白名单内发包点 tryFinaliseSpawn() 发 end
+  OK   Core/CallbackManager.cpp:1435  白名单内发包点 onChangeDimension() 发 start
+  OK   Core/CallbackManager.cpp:1443  白名单内发包点 onChangeDimension() 发 end
+
+OK：加载屏发包点全部落在白名单内，无裸帧字节。

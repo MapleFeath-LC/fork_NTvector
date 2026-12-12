@@ -1,0 +1,105 @@
+函数体「实现真实性」审计报告（疑似占位 / 假返回）
+========================================================================
+扫描文件 479 个；命中 69 处
+按类别：EMPTY=1  EMPTY_CALLBACK?=27  EMPTY_CTOR?=35  NOOP=1  RET_LITERAL=5
+
+--- application\Core\CrashGuard.cpp ---
+  L173   [EMPTY_CTOR?   ] SafeBuf   
+--- application\Core\MCPFileSystem.cpp ---
+  L4     [EMPTY_CTOR?   ] MCPFileSystem   
+--- application\Core\MPayDelegate.cpp ---
+  L7     [EMPTY_CTOR?   ] MPayDelegate   
+  L18    [EMPTY_CALLBACK?] onInitFinish   
+  L21    [EMPTY_CALLBACK?] onLoginFinish   
+  L25    [EMPTY_CALLBACK?] onLogoutFinish   
+  L29    [EMPTY_CALLBACK?] onUserLogin   
+  L34    [EMPTY_CALLBACK?] onLoginFailed   
+  L38    [EMPTY_CALLBACK?] onPayFinish   
+  L42    [EMPTY_CALLBACK?] onPaySuccess   
+  L47    [EMPTY_CALLBACK?] onPayFailed   
+  L51    [EMPTY_CALLBACK?] onPayCanceled   
+  L55    [EMPTY_CALLBACK?] onCheckOrderFinish   
+  L61    [EMPTY_CALLBACK?] onExtendFuncFinish   
+  L66    [EMPTY_CALLBACK?] onCompactViewClosed   
+  L77    [EMPTY_CALLBACK?] onUserSwitch   
+  L81    [EMPTY_CALLBACK?] onRealNameAuth   
+  L85    [EMPTY_CALLBACK?] onUserCenterClosed   
+  L89    [EMPTY_CALLBACK?] onSDKExit   
+  L93    [EMPTY_CALLBACK?] onNetworkStatusChanged   
+  L97    [EMPTY_CALLBACK?] onUserInfoUpdated   
+  L102   [EMPTY_CALLBACK?] onPayViewVisible   
+  L106   [EMPTY_CALLBACK?] onProductInfoUpdated   
+--- application\Core\McpPacker.h ---
+  L331   [EMPTY_CTOR?   ] PackInput   
+--- application\Core\MsgPackCompat.h ---
+  L50    [EMPTY_CTOR?   ] MpValue   
+  L238   [EMPTY_CTOR?   ] MpReader   
+  L239   [EMPTY_CTOR?   ] MpReader   
+--- application\Core\NeoLib.cpp ---
+  L957   [RET_LITERAL   ] OmegaAPIVersion   return 115;
+--- application\Core\NtUniSdkBase.cpp ---
+  L123   [NOOP          ] s_del_noop   
+--- application\Core\NtUniSdkBase.h ---
+  L51    [EMPTY_CALLBACK?] onInitFinish   
+  L52    [EMPTY_CALLBACK?] onLogin   
+  L53    [EMPTY_CALLBACK?] onLogout   
+  L54    [EMPTY_CALLBACK?] onExtendFunc   
+  L55    [EMPTY_CALLBACK?] onLog   
+  L56    [EMPTY_CALLBACK?] onCheckOrder   
+  L57    [EMPTY_CALLBACK?] onCompactViewClosed   
+--- application\Core\PluginManager.cpp ---
+  L316   [EMPTY_CTOR?   ] PluginMeta   
+  L324   [EMPTY_CTOR?   ] PluginEntry   
+--- application\Core\VectorConsole.cpp ---
+  L139   [EMPTY_CTOR?   ] Grid   
+--- application\Crypto\AES_GCM.cpp ---
+  L104   [RET_LITERAL   ] getIvSize   return 12;
+  L108   [RET_LITERAL   ] getTagSize   return 16;
+--- application\Crypto\AES_GCM.h ---
+  L8     [EMPTY_CTOR?   ] AesGcm   
+--- application\Crypto\BinaryReader.cpp ---
+  L12    [EMPTY_CTOR?   ] BinaryReader   
+--- application\Crypto\Sha256Utils.h ---
+  L21    [EMPTY_CTOR?   ] CtxHolder   
+--- application\NBT\NbtIo.cpp ---
+  L13    [EMPTY_CTOR?   ] Reader   
+  L347   [EMPTY_CTOR?   ] Writer   
+--- application\NBT\Tag.cpp ---
+  L91    [EMPTY_CTOR?   ] Tag   
+--- application\Network\NetherNetConnectInstance.cpp ---
+  L11    [EMPTY_CTOR?   ] NetherNetConnectInstance   
+--- application\Network\SocketCallback.cpp ---
+  L7     [EMPTY_CTOR?   ] SocketCallback   
+--- application\Network\WebSockeVirtualWrapper.cpp ---
+  L5     [EMPTY_CTOR?   ] WebSocketClient   
+--- application\Packets\BlockActorData.cpp ---
+  L19    [EMPTY_CTOR?   ] NbtCursor   
+--- application\Packets\PacketBase.cpp ---
+  L3     [RET_LITERAL   ] Serializ   return std::vector<unsigned char>();
+--- application\Packets\RefreshEntitlements.cpp ---
+  L3     [EMPTY_CTOR?   ] Deserializ   (void)pack;
+--- application\Packets\SubChunkClient.h ---
+  L146   [EMPTY_CTOR?   ] Reader   
+  L149   [EMPTY_CTOR?   ] Reader   
+--- application\PythonAPI\GameStatePython.cpp ---
+  L53    [EMPTY_CTOR?   ] AsyncSubchunkRequest   
+--- application\PythonAPI\PacketPython.cpp ---
+  L19    [EMPTY_CTOR?   ] GenericPacket   
+--- application\Python\PyEventHandler.h ---
+  L53    [EMPTY_CTOR?   ] ProtocolEventTask   
+  L57    [EMPTY_CTOR?   ] ProtocolEventTask   
+  L60    [EMPTY_CTOR?   ] ProtocolEventTask   
+  L267   [EMPTY_CTOR?   ] ProtocolBatchDispatchTask   
+--- application\Python\engine.cpp ---
+  L92    [EMPTY_CTOR?   ] EventHandlerWorker   
+  L130   [EMPTY_CTOR?   ] EventTask   
+--- application\Python\engine_wrapper.h ---
+  L30    [EMPTY_CTOR?   ] PythonEventEngine   
+  L220   [EMPTY         ] addArgumentsToList   
+--- application\Python\py_tooldelta_ai_resp.h ---
+  L29    [EMPTY_CTOR?   ] MsgPackReader   
+  L168   [EMPTY_CTOR?   ] MapField   
+--- application\application.cpp ---
+  L113   [RET_LITERAL   ] enableVTMode   return true;
+--- application\platform\LinuxWebSocketClient.cpp ---
+  L21    [EMPTY_CTOR?   ] WebSocketClientImpl   

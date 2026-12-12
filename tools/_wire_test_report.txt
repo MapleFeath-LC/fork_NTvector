@@ -1,0 +1,113 @@
+packet_wire_test.cpp
+PacketBase.cpp
+ChangeDimension.cpp
+Respawn.cpp
+ServerboundLoadingScreen.cpp
+Disconnect.cpp
+BinaryWriter.cpp
+BinaryReader.cpp
+�������ɴ���...
+协议线格式回归测试（PlayerAction / ChangeDimension / Respawn / LoadingScreen / MovePlayer / Disconnect / 物品堆栈事务）
+
+[1] PlayerAction(36)
+  PASS  t1 respawn(action=7)           24 00 0E 00 00 00 00 00 00 00
+  PASS  t1b 与修正前字节相同   24 00 0E 00 00 00 00 00 00 00
+  PASS  t1c respawn() 真实构造     24 00 0E 00 00 00 00 00 00 01
+  PASS  t2 dimchange(action=14)        24 00 1C 00 00 00 00 00 00 00
+  PASS  t3 负坐标/负面            24 00 1C 09 40 0E 00 00 00 01
+
+[2] ChangeDimension(61)
+  body  = 02 00 00 C9 42 00 00 80 C2 00 40 48 43 01 01 EF BE AD DE
+  wire  = 3D 02 00 00 C9 42 00 00 80 C2 00 40 48 43 01 01 EF BE AD DE
+  PASS  t4 dimension                   1
+  PASS  t4 position.x                  100.5
+  PASS  t4 position.y                  -64
+  PASS  t4 position.z                  200.25
+  PASS  t4 respawn                     1
+  PASS  t4 has_loading_screen_id       1
+  PASS  t4 loading_screen_id           3735928559
+  PASS  t5 dimension                   2
+  PASS  t5 position.x                  -1.25
+  PASS  t5 position.y                  70
+  PASS  t5 respawn                     0
+  PASS  t5 has_loading_screen_id       0
+  PASS  t6 Serializ 整帧             3D 04 00 00 C0 3F 00 00 20 40 00 00 60 40 01 01 07 00 00 00
+  PASS  t6 roundtrip dimension         2
+  PASS  t6 roundtrip position.y        2.5
+  PASS  t6 roundtrip respawn           1
+  PASS  t6 roundtrip loading_screen_id 7
+
+[3] Respawn(45)
+  PASS  t7 state(SearchingForSpawn)    0
+  PASS  t7 eid(2^40)                   1099511627776
+  PASS  t7 position.x                  0
+  PASS  t8 state(ReadyToSpawn)         1
+  PASS  t8 position.x                  -12.5
+  PASS  t8 position.y                  64
+  PASS  t8 position.z                  33.25
+  PASS  t8 eid                         12345
+  PASS  t9 ClientReadyToSpawn 帧      2D 00 00 00 00 00 00 00 00 00 00 00 00 02 4D
+  PASS  t9 与参考编码器一致    2D 00 00 00 00 00 00 00 00 00 00 00 00 02 4D
+
+[4] ServerboundLoadingScreen(312)
+  PASS  t10 start(无 id)              B8 02 02 00
+  PASS  t11 end(无 id)                B8 02 04 00
+  PASS  t12 start(带 id)              B8 02 02 01 EF BE AD DE
+  PASS  t13 包头首字节 0xB8       184
+  PASS  t13 包头次字节 0x02       2
+
+[5] MovePlayer(19)
+  PASS  t14 mode(teleport)             2
+  PASS  t14 runtime_id                 77
+  PASS  t14 position.x                 -12.5
+  PASS  t14 position.y                 64
+  PASS  t14 pitch                      10
+  PASS  t14 yaw                        20
+  PASS  t14 head_yaw                   30
+  PASS  t15 mode(normal)               0
+  PASS  t15 非 teleport               0
+  PASS  t16 带附加段仍是 teleport 2
+  PASS  t16 position.z 不受尾段影响 3
+  PASS  t16 on_ground 不受尾段影响 0
+  PASS  t17 包 ID 首字节           19
+  PASS  t17 runtime_id=纯LEB128(0x4D) 77
+  PASS  t17 出站整帧               13 4D 00 00 80 3F 00 00 00 40 00 00 40 40 00 00 00 00 00 00 00 00 00 00 00 00 02 01 00 03 00 00 00 00 00 00 00 00
+  PASS  t18 on_ground=false（空中） 0
+  PASS  t18 on_ground=true（地面） 1
+  PASS  t19 截断包不覆盖 on_ground（保持默认 true） 1
+  PASS  t19 截断包仍解出 mode    0
+
+[6] Disconnect(5)
+  PASS  t20 出站 hide=true           05 00 01
+  PASS  t21 出站 hide=false + message 05 08 00 02 62 79 00
+  PASS  t22 往返 reason              111
+  PASS  t22 往返 hide                0
+  PASS  t22 往返 message 相等      1
+  PASS  t22 往返 filtered_message 相等 1
+  PASS  t23 整帧长度               3
+  PASS  t23 包头 0x05                5
+
+[7] 物品堆栈事务（InventoryTransaction / PlayerHotBar / ItemStackRequest / ItemStackResponse）
+  PASS  t24 默认参数 == 参数化前字节 1E 01 00 02 00 00 00 00 00 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  PASS  t24b 与参考编码器一致  1E 01 00 02 00 00 00 00 00 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  PASS  t25 click_air + 真实 held_item 1E 01 00 02 00 01 00 00 00 00 00 06 A0 06 02 00 00 01 09 00 02 AA BB 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  PASS  t25b 帧长 > 空气持有时  1
+  PASS  t26 PlayerHotBar(slot=3)       30 03 00 01
+  PASS  t26b slot=8 / select=false     30 08 00 00
+  PASS  t27 drop 事务整帧          93 01 01 01 01 03 04 1C 00 03 9A 01 00 00
+  PASS  t27b 包 ID 首字节 0x93     147
+  PASS  t28 optional + custom_names    93 01 01 05 01 0F 00 00 00 00 00 01 07 6D 79 53 77 6F 72 64
+  PASS  t29 responses 条数           1
+  PASS  t29 status == ok               0
+  PASS  t29 request_id                 7
+  PASS  t29 containers 条数          1
+  PASS  t29 container slot_type = hotbar 28
+  PASS  t29 slot 条数                1
+  PASS  t29 slots[0].slot              3
+  PASS  t29 slots[0].item_stack_id = 0（已空） 0
+  PASS  t30 error 仍有 1 条响应   1
+  PASS  t30 error 无 container        0
+  PASS  t31 空包体 -> 0 条         0
+  PASS  t31b 截断包不死循环（<=5 条） 1
+
+结果：全部通过

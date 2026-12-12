@@ -1,0 +1,10 @@
+离服入口 = 3/3 个 | 三段式动作 = 3/3 个 | reason 写入点 = 1 处 | FAIL = 0 处
+  OK   Core/ClientInstance.cpp:66  三段式齐全且顺序正确（发 87 -> flush 106 -> 拆线 120）
+  OK   Packets/Disconnect.cpp:178  reason 用 WriteVarInt（zigzag32），与入站 ZigZagDecode32 成对
+  OK   Python/PythonToolsWrapper.cpp  tools.quit_game 已注册
+  OK   Python/PythonToolsWrapper.cpp  tools.quit_status 已注册
+  OK   Python/PythonToolsWrapper.cpp:483  quit_game（m.def 条目（lambda））落在唯一的 ClientInstance::quitGame() 上
+  OK   Python/engine.cpp  EngineMethods 的 "quit" -> quit_process()，实现存在
+  OK   Python/engine.cpp:1343  quit_process（函数体）落在唯一的 ClientInstance::quitGame() 上
+  OK   Python/py_prism_game.cpp  prism_methods 的 "quit" -> prism_quit()，实现存在
+  OK   Python/py_prism_game.cpp:992  prism_quit（函数体）落在唯一的 ClientInstance::quitGame() 上

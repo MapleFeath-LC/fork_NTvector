@@ -1,0 +1,40 @@
+Python 框架函数面审计：tooldelta_framework/ ↔ ToolDelta/tooldelta/
+==========================================================================
+
+--- frame.py  <->  frame.py   （Plugin/ToolDelta/Listen* 装饰器族）
+    解析：框架 26 条 / 外部 32 条
+    C 外部有/框架无的类 (2): GameCtrl, ToolDelta
+
+--- game_utils.py  <->  game_utils.py   （游戏数据查询）
+    解析：框架 28 条 / 外部 28 条
+    A 外部有/框架无 (14): __set_effect_while__, _get_frame, _get_game_ctrl, _set_frame, hook_packet_handler, notifyToServer, rawText, sendPacket, sendcmd, sendwocmd, sendwscmd, set_player_effect, take_item_out_item_frame, tellrawText
+
+--- event_cbs.py  <->  plugin_load/classic_plugin/event_cbs.py   （事件回调注册表）
+    解析：框架 17 条 / 外部 16 条
+    A 外部有/框架无 (1): run_by_priority
+    B 框架有/外部无 (2): _run_by_priority, execute_broadcast_event
+
+--- config.py  <->  utils/cfg.py   （插件配置校验）
+    解析：框架 25 条 / 外部 20 条
+    A 外部有/框架无 (12): _cfg_isinstance, _cfg_isinstance_single, _get_cfg_type_name, _jsonfile_exists, auto_to_std, check_auto, check_dict, check_list, get_cfg, has_both_digit_and_letter, only_digits, write_default_cfg_file
+    C 外部有/框架无的类 (8): ConfigKeyError, FindNone, FloatRange, IntRange, JsonList, NNNumber, PNumber, VersionLowError
+      [ConfigError] 缺方法 (1): __init__
+
+--- utils.py  <->  utils/basic.py   （通用工具）
+    解析：框架 21 条 / 外部 14 条
+    B 框架有/外部无 (4): _log_error, get_time, sleep, thread_func
+
+--- constants.py  <->  constants/__init__.py   （常量/事件/状态）
+    解析：框架 6 条 / 外部 0 条
+    !! 自检：有一侧为 0 条，结论不可信
+
+--- player.py  <->  internal/maintainers/players.py   （玩家数据结构）
+    解析：框架 7 条 / 外部 25 条
+    C 外部有/框架无的类 (1): PlayerInfoMaintainer
+
+--- chat.py  <->  frame.py   （聊天（外部在 frame 里））
+    解析：框架 3 条 / 外部 32 条
+    C 外部有/框架无的类 (2): GameCtrl, ToolDelta
+
+==========================================================================
+合计 A 类缺口（顶层函数）27 条

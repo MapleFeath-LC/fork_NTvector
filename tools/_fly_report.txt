@@ -1,0 +1,61 @@
+协议表 = tools/minecraft-data_1.21.120_protocol.json  InputFlag.flags（65 位）
+地板值 = gate>=1 bits>=12 enum>=45 raw>=6 defs>=2
+实测   = gate=1 bits=23 enum=45 raw=6 raw_call=8 defs=5 members=7 wire=0
+OK=56  FAIL=0
+
+  OK   Core/CallbackManager.cpp:1927            applyFlyInput 调用点已由 Params::fly_enabled 门控
+  OK   Core/CallbackManager.cpp:1769            位名 JUMP_DOWN -> 索引 3 -> 协议表 jump_down（一致）
+  OK   Core/CallbackManager.cpp:1770            位名 JUMPING -> 索引 6 -> 协议表 jumping（一致）
+  OK   Core/CallbackManager.cpp:1773            位名 JUMP_DOWN -> 索引 3 -> 协议表 jump_down（一致）
+  OK   Core/CallbackManager.cpp:1774            位名 JUMPING -> 索引 6 -> 协议表 jumping（一致）
+  OK   Core/CallbackManager.cpp:1787            位名 WANT_UP -> 索引 16 -> 协议表 want_up（一致）
+  OK   Core/CallbackManager.cpp:1788            位名 ASCEND -> 索引 0 -> 协议表 ascend（一致）
+  OK   Core/CallbackManager.cpp:1790            位名 JUMPING -> 索引 6 -> 协议表 jumping（一致）
+  OK   Core/CallbackManager.cpp:1791            位名 JUMP_DOWN -> 索引 3 -> 协议表 jump_down（一致）
+  OK   Core/CallbackManager.cpp:1798            位名 WANT_DOWN -> 索引 17 -> 协议表 want_down（一致）
+  OK   Core/CallbackManager.cpp:1799            位名 DESCEND -> 索引 1 -> 协议表 descend（一致）
+  OK   Core/CallbackManager.cpp:1801            位名 START_SNEAKING -> 索引 27 -> 协议表 start_sneaking（一致）
+  OK   Core/CallbackManager.cpp:1802            位名 SNEAKING -> 索引 8 -> 协议表 sneaking（一致）
+  OK   Core/CallbackManager.cpp:1803            位名 SNEAK_DOWN -> 索引 9 -> 协议表 sneak_down（一致）
+  OK   Core/CallbackManager.cpp:1811            位名 STOP_SNEAKING -> 索引 28 -> 协议表 stop_sneaking（一致）
+  OK   Core/CallbackManager.cpp:1834            位名 START_FLYING -> 索引 42 -> 协议表 start_flying（一致）
+  OK   Python/PythonToolsWrapper.cpp:490        位名 START_FLYING -> 索引 42 -> 协议表 start_flying（一致）
+  OK   Python/PythonToolsWrapper.cpp:506        位名 STOP_FLYING -> 索引 43 -> 协议表 stop_flying（一致）
+  OK   Python/PythonToolsWrapper.cpp:520        位名 LEFT -> 索引 12 -> 协议表 left（一致）
+  OK   Python/PythonToolsWrapper.cpp:521        位名 RIGHT -> 索引 13 -> 协议表 right（一致）
+  OK   Python/PythonToolsWrapper.cpp:522        位名 UP -> 索引 10 -> 协议表 up（一致）
+  OK   Python/PythonToolsWrapper.cpp:523        位名 DOWN -> 索引 11 -> 协议表 down（一致）
+  OK   Python/PythonToolsWrapper.cpp:524        位名 WANT_UP -> 索引 16 -> 协议表 want_up（一致）
+  OK   Python/PythonToolsWrapper.cpp:525        位名 WANT_DOWN -> 索引 17 -> 协议表 want_down（一致）
+  OK   Core/CallbackManager.cpp                 FlyRawIndex::kFlyRawJumpReleased = 60（区间 [58, 65] 内）
+  OK   Core/CallbackManager.cpp                 FlyRawIndex::kFlyRawJumpPressed = 61（区间 [58, 65] 内）
+  OK   Core/CallbackManager.cpp                 FlyRawIndex::kFlyRawJumpCurrent = 62（区间 [58, 65] 内）
+  OK   Core/CallbackManager.cpp                 FlyRawIndex::kFlyRawSneakReleased = 63（区间 [58, 65] 内）
+  OK   Core/CallbackManager.cpp                 FlyRawIndex::kFlyRawSneakPressed = 64（区间 [58, 65] 内）
+  OK   Core/CallbackManager.cpp                 FlyRawIndex::kFlyRawSneakCurrent = 65（区间 [58, 65] 内）
+  OK   Core/CallbackManager.cpp:1771            flyRawBit 调用已由 Params::fly_raw_flags_mode 选择口径
+  OK   Core/CallbackManager.cpp:1775            flyRawBit 调用已由 Params::fly_raw_flags_mode 选择口径
+  OK   Core/CallbackManager.cpp:1777            flyRawBit 调用已由 Params::fly_raw_flags_mode 选择口径
+  OK   Core/CallbackManager.cpp:1792            flyRawBit 调用已由 Params::fly_raw_flags_mode 选择口径
+  OK   Core/CallbackManager.cpp:1793            flyRawBit 调用已由 Params::fly_raw_flags_mode 选择口径
+  OK   Core/CallbackManager.cpp:1804            flyRawBit 调用已由 Params::fly_raw_flags_mode 选择口径
+  OK   Core/CallbackManager.cpp:1805            flyRawBit 调用已由 Params::fly_raw_flags_mode 选择口径
+  OK   Core/CallbackManager.cpp:1812            flyRawBit 调用已由 Params::fly_raw_flags_mode 选择口径
+  OK   Core/StartupParams.cpp:73                fly_raw_flags_mode 默认值为 0（默认不发镜像位）
+  OK   Packets/PlayerAuthInput.h                enum 共 45 项，最后一项 CLIENT_ACK_SERVER_DATA；已覆盖 received_server_data（索引 44）
+  OK   Core/CallbackManager.cpp                 fly 区段未出现任何线格式写入（bw./Serializ/Write*）
+  OK   -                                        函数 GetClientDimension 有顶层定义
+  OK   -                                        函数 GetClientIsFlying 有顶层定义
+  OK   -                                        函数 NeoGetServerMspt 有顶层定义
+  OK   -                                        函数 NeoGetServerTps 有顶层定义
+  OK   -                                        函数 NeoGetServerTpsReport 有顶层定义
+  OK   Core/LocalPlayer.h                       LocalPlayer::FlyArmGesture 有定义体
+  OK   Core/LocalPlayer.h                       LocalPlayer::FlyBeginRotate 有定义体
+  OK   Core/LocalPlayer.h                       LocalPlayer::FlySetHeld 有定义体
+  OK   Core/LocalPlayer.h                       LocalPlayer::FlySetMove 有定义体
+  OK   Core/LocalPlayer.h                       LocalPlayer::FlySetRequested 有定义体
+  OK   Core/LocalPlayer.h                       LocalPlayer::FlySnapshot 有定义体
+  OK   Core/LocalPlayer.h                       LocalPlayer::FlyTickAdvance 有定义体
+  OK   Packets/PlayerAuthInput.h                位集合用无符号 64 位基底移位（实测 '(unsigned __int64)1 << bit'）
+  OK   Packets/PlayerAuthInput.h                位集合用 WriteVarUInt64 整体写出（LEB128，与协议表一致）
+  OK   Packets/PlayerAuthInput.h                枚举条目数 45 ≤ 64（位号都在 64 位字的可表示范围内）

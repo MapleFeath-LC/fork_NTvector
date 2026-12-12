@@ -1,0 +1,13 @@
+M47（结构请求 132/133）接线守门器报告
+========================================================================
+工程根: E:/source_code/Vector_312/Vector
+
+[ OK ] A 133 收包注册点（扫描产物 1）
+[ OK ] B handler 声明+定义+转发（扫描产物 2）
+[ OK ] C 两条断线路径都 ClearPending（扫描产物 2）
+[ OK ] D 132 包头用 WriteVarUInt32（且无 WriteUInt8）（扫描产物 1）
+[ OK ] E 三个根 shim 存在且指向真身（扫描产物 3）
+[ OK ] F PlaceCommandBlock 真的调用了结构请求（扫描产物 1）
+[ OK ] FLOOR 扫描产物合计 10 >= 5
+
+结论：PASS（real = 0）

@@ -1,0 +1,27 @@
+=== 编译 ===
+inflate_bomb_test.cpp
+_stubs.cpp
+�������ɴ���...
+���ڱ���...
+adler32.c
+crc32.c
+inflate.c
+inftrees.c
+inffast.c
+deflate.c
+trees.c
+zutil.c
+�������ɴ���...
+=== 编译退出码=0 ===
+=== 运行 ===
+=== 解压炸弹对照实验 ===
+  PASS  [1] kMaxDecompressedSize == 16 MiB                         实测 16777216
+  PASS  [2] 炸弹输入 < 64 KiB（小输入）                   压缩后 16316 字节 / 原始 16781312 字节，压缩比 1028.518755:1
+  PASS  [3] LIMIT+4096 炸弹 → 失败返回（不膨胀、不 OOM） DecompressInto 返回 false，输出缓冲 0 字节
+  PASS  [4] Decompress（返回值版）对炸弹返回空         实测 0 字节
+  PASS  [5] 2×LIMIT 炸弹 → 失败返回                       输入 32618 字节，返回 false
+  PASS  [6] 正常负载（200 KiB）往返一致                  输入 1120 → 输出 204800 字节，逐字节比对 一致
+  PASS  [7] 0xFF 透传路径正常（不受上限影响）        输出 4096 字节
+  PASS  [8] LIMIT+4096 合法负载 → 按契约失败（等价于上层丢弃该包） 返回 false
+=== 结果：全部通过（FAIL=0）===
+=== 运行退出码=0 ===

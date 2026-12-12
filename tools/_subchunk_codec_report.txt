@@ -1,0 +1,42 @@
+=== 编译 ===
+subchunk_codec_test.cpp
+=== 编译退出码=0 ===
+=== 运行 ===
+单值层（bits==0）：解码 + 逐字节闭合
+  [ OK ] Decode 成功
+  [ OK ] version == 9
+  [ OK ] index == 4（子区块 Y 值，非层序号）
+  [ OK ] 1 层
+  [ OK ] bitsPerIndex == 0
+  [ OK ] single == 5
+  [ OK ] Decode -> Encode 逐字节闭合
+位打包层（bits==1）：索引原样保留 + palette 解码 + 闭合
+  [ OK ] WordsForBits(1) == 128（(4096+31)/32）
+  [ OK ] Decode 成功
+  [ OK ] bits == 1
+  [ OK ] 128 个 u32 字
+  [ OK ] 索引字原样保留
+  [ OK ] palette 解出 [-3, 17]
+  [ OK ] Decode -> Encode 逐字节闭合
+层之后的块实体（网络 NBT 串）原样保留
+  [ OK ] Decode 成功
+  [ OK ] blockEntities 与尾部字节一致
+  [ OK ] 带块实体时仍逐字节闭合
+多层（单值 + 位打包）
+  [ OK ] Decode 成功
+  [ OK ] 2 层
+  [ OK ] 层0 = 单值 9
+  [ OK ] 层1 = bits2 / palette[42]
+  [ OK ] 多层逐字节闭合
+拒绝路径（不可信输入 -> false，不产出半成品）
+  [ OK ] version != 9 -> false
+  [ OK ] storageCount 33 > 32 -> false
+  [ OK ] 载荷 < 3 字节 -> false
+  [ OK ] 空指针 -> false
+  [ OK ] 位打包索引不足 -> false
+  [ OK ] bits=40 > 32 -> false
+  [ OK ] 单值 varint 截断(0x80) -> false（不得静默当成 single=0）
+  [ OK ] paletteCount > 上限 -> false
+
+结果：全部通过（失败 0 项）
+=== 运行退出码=0 ===

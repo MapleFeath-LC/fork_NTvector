@@ -1,0 +1,140 @@
+=== 编译 ===
+binary_endian_test.cpp
+BinaryWriter.cpp
+BinaryReader.cpp
+�������ɴ���...
+BUILD OK
+
+=== 运行 ===
+=== BinaryReader/BinaryWriter 定长标量层 对照实验 ===
+
+--- T1 定长整数：新写法 == 修复前写法（逐字节）---
+[ OK ] WriteInt32(0) bytes
+[ OK ] WriteInt32(1) bytes
+[ OK ] WriteInt32(-1) bytes
+[ OK ] WriteInt32(127) bytes
+[ OK ] WriteInt32(-128) bytes
+[ OK ] WriteInt32(255) bytes
+[ OK ] WriteInt32(256) bytes
+[ OK ] WriteInt32(32767) bytes
+[ OK ] WriteInt32(-32768) bytes
+[ OK ] WriteInt32(2147483647) bytes
+[ OK ] WriteInt32(-2147483648) bytes
+[ OK ] WriteInt32(16909060) bytes
+[ OK ] WriteInt32(-123456789) bytes
+[ OK ] WriteUInt32(0) bytes
+[ OK ] WriteUInt32(1) bytes
+[ OK ] WriteUInt32(255) bytes
+[ OK ] WriteUInt32(256) bytes
+[ OK ] WriteUInt32(65535) bytes
+[ OK ] WriteUInt32(65536) bytes
+[ OK ] WriteUInt32(3735928559) bytes
+[ OK ] WriteUInt32(4294967295) bytes
+[ OK ] WriteInt16(0) bytes
+[ OK ] WriteInt16(1) bytes
+[ OK ] WriteInt16(-1) bytes
+[ OK ] WriteInt16(32767) bytes
+[ OK ] WriteInt16(-32768) bytes
+[ OK ] WriteInt16(4660) bytes
+[ OK ] WriteInt16(-32768) bytes
+[ OK ] WriteUInt16(0) bytes
+[ OK ] WriteUInt16(1) bytes
+[ OK ] WriteUInt16(255) bytes
+[ OK ] WriteUInt16(256) bytes
+[ OK ] WriteUInt16(65535) bytes
+[ OK ] WriteUInt16(43981) bytes
+[ OK ] WriteInt64(0) bytes
+[ OK ] WriteInt64(1) bytes
+[ OK ] WriteInt64(-1) bytes
+[ OK ] WriteInt64(4294967296) bytes
+[ OK ] WriteInt64(-4294967296) bytes
+[ OK ] WriteInt64(72623859790382856) bytes
+[ OK ] WriteInt64(-9007199254740993) bytes
+
+--- T2 读写往返一致 ---
+[ OK ] roundtrip Int32 0
+[ OK ] roundtrip Int32 1
+[ OK ] roundtrip Int32 -1
+[ OK ] roundtrip Int32 100000
+[ OK ] roundtrip Int32 -100000
+[ OK ] roundtrip Int32 2147483647
+[ OK ] roundtrip Int32 -2147483648
+[ OK ] roundtrip UInt32 0
+[ OK ] roundtrip UInt32 7
+[ OK ] roundtrip UInt32 65535
+[ OK ] roundtrip UInt32 3735928559
+[ OK ] roundtrip UInt32 4294967295
+[ OK ] roundtrip Int64 0
+[ OK ] roundtrip Int64 -1
+[ OK ] roundtrip Int64 1099511627776
+[ OK ] roundtrip Int64 -1099511627776
+[ OK ] roundtrip Float 0.000000
+[ OK ] roundtrip Float 1.000000
+[ OK ] roundtrip Float -1.000000
+[ OK ] roundtrip Float 3.141593
+[ OK ] roundtrip Float 0.000000
+[ OK ] roundtrip Float 1000000015047466219876688855040.000000
+[ OK ] roundtrip Float -0.000000
+[ OK ] roundtrip Vec3
+[ OK ] roundtrip Vec2
+[ OK ] roundtrip Vec3d
+
+--- T3 结构体：逐成员写 == 修复前整块写 ---
+[ OK ] WriteVec3 #0
+[ OK ] WriteVec3 #1
+[ OK ] WriteVec3 #2
+[ OK ] WriteVec3 #3
+[ OK ] WriteVec2 #0
+[ OK ] WriteVec2 #1
+[ OK ] WriteVec3d #0
+[ OK ] WriteVec3d #1
+[ OK ] WriteVec3d #2
+
+--- T4 UInt32_Big：显式大端 == 修复前 SwapEndian 写法 ---
+[ OK ] WriteUInt32_Big(0) bytes
+[ OK ] WriteUInt32_Big(0) is really BE
+[ OK ] roundtrip UInt32_Big 0
+[ OK ] WriteUInt32_Big(1) bytes
+[ OK ] WriteUInt32_Big(1) is really BE
+[ OK ] roundtrip UInt32_Big 1
+[ OK ] WriteUInt32_Big(16909060) bytes
+[ OK ] WriteUInt32_Big(16909060) is really BE
+[ OK ] roundtrip UInt32_Big 16909060
+[ OK ] WriteUInt32_Big(3735928559) bytes
+[ OK ] WriteUInt32_Big(3735928559) is really BE
+[ OK ] roundtrip UInt32_Big 3735928559
+[ OK ] WriteUInt32_Big(4294967295) bytes
+[ OK ] WriteUInt32_Big(4294967295) is really BE
+[ OK ] roundtrip UInt32_Big 4294967295
+
+--- T5 未对齐偏移读取（ARM/Termux UB 面）---
+[ OK ] unaligned ReadUInt32 @offset 1
+[ OK ] unaligned ReadFloat @offset 1 (bit pattern)
+[ OK ] unaligned ReadUInt32 @offset 3
+[ OK ] unaligned ReadFloat @offset 3 (bit pattern)
+[ OK ] unaligned ReadUInt32 @offset 5
+[ OK ] unaligned ReadFloat @offset 5 (bit pattern)
+[ OK ] unaligned ReadUInt32 @offset 7
+[ OK ] unaligned ReadFloat @offset 7 (bit pattern)
+
+--- T6 越界读取返回 0（畸形包 DoS 面）---
+[ OK ] OOB ReadUInt32 -> 0
+[ OK ] OOB ReadInt64 -> 0
+[ OK ] OOB ReadFloat -> 0.0f
+[ OK ] OOB ReadVec3 -> zero
+[ OK ] OOB ReadUInt32_Big -> 0
+[ OK ] OOB ReadUInt16 (1B buf, need 2B) -> 0
+[ OK ] OOB ReadInt16 (1B buf, need 2B) -> 0
+[ OK ] ReadUInt16 exactly-in-bounds is LE (0xABCD -> 0xCDAB)
+
+--- [阳性对照 A] 按大端解释同一份 LE 输出必须与期望不同 ---
+[ OK ] A1 LE 与 BE 解释必须不同（否则 T1-T4 恒真）
+[ OK ] A2 ReadUInt32 必须是 LE 解释（== 0x04030201 且 != 0x01020304）
+
+--- [阳性对照 B] padding 会让「整块写」与「逐成员写」分叉 ---
+[ OK ] B1 带 padding 的结构体：整块写 != 逐成员写（否则 T3 无分辨力）
+[ OK ] B2 真身结构体当前恰好紧凑（逐成员写与整块写字节数相同 => 重构等价）
+
+========================================
+[ OK ] 111 / [FAIL] 0
+========================================

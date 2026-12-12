@@ -1,0 +1,112 @@
+性能反模式扫描报告（tools/perf_scan.py，第 87 轮）
+======================================================================
+扫描自有源文件：524 个，函数定义：2351 个
+
+[P1] 按值传大对象参数且体内无 move（WARN）：26 条（有调用点的热路径 1 条 / 零调用 0 条（死代码，无成本））
+           application/Core/ClientInstance.h:24  startUp()  参数: std::string server_ip  [调用点 9]
+           application/Core/ClientInstance.h:59  startUp_NetherNet()  参数: std::string from_nethernet_id  [调用点 1]
+           application/Core/ClientInstance.h:59  startUp_NetherNet()  参数: std::string host_nethernet_id  [调用点 1]
+           application/Core/ClientInstance.h:59  startUp_NetherNet()  参数: std::string md5_token_b64  [调用点 1]
+           application/Core/ClientInstance.h:59  startUp_NetherNet()  参数: std::string signaling_ip  [调用点 1]
+           application/Core/LoginAuth.cpp:310  LoginLocal()  参数: std::string player_uid  [调用点 3]
+           application/Core/LoginAuth.cpp:310  LoginLocal()  参数: std::string uuid  [调用点 3]
+           application/Core/MinecraftClientDataUtils.h:45  GetClientData()  参数: std::string model_path  [调用点 1]
+           application/Core/MinecraftClientDataUtils.h:45  GetClientData()  参数: std::string player_name  [调用点 1]
+           application/Core/MinecraftClientDataUtils.h:45  GetClientData()  参数: std::string skin_path  [调用点 1]
+           application/Core/OnlineReport.cpp:93  MaskSecret()  参数: std::string text  [调用点 2]
+           application/Crypto/EasyUtils.cpp:222  ComputeDynamicToken()  参数: string Token  [调用点 10]
+           application/Crypto/EasyUtils.cpp:222  ComputeDynamicToken()  参数: string body  [调用点 10]
+           application/Crypto/EasyUtils.cpp:222  ComputeDynamicToken()  参数: string url  [调用点 10]
+      HOT  application/Network/ConnectInstance.cpp:692  WritePacket()  参数: std::string Packet  [调用点 88]
+           application/Network/NetherNetConnectInstance.cpp:122  WritePacket()  参数: std::string Packet  [调用点 88]
+           application/Python/EventWorkerPool.h:144  submitBatch()  参数: std::vector<std::function<void()>> tasks  [调用点 4]
+           application/Python/TanGame.cpp:27  to_url_safe()  参数: std::string b64  [调用点 2]
+           application/Python/engine.cpp:3820  startUp()  参数: std::string AuthServerUrl  [调用点 9]
+           application/Python/engine.cpp:3820  startUp()  参数: std::string DisplayName  [调用点 9]
+           application/Python/engine.cpp:3820  startUp()  参数: std::string EngineVersion  [调用点 9]
+           application/Python/engine.cpp:3820  startUp()  参数: std::string MD5Token  [调用点 9]
+           application/Python/engine.cpp:3820  startUp()  参数: std::string NeteaseServerID  [调用点 9]
+           application/Python/engine.cpp:3820  startUp()  参数: std::string PatchVersion  [调用点 9]
+           application/Python/engine.cpp:3820  startUp()  参数: std::string ServerIP  [调用点 9]
+           application/Python/engine.cpp:3820  startUp()  参数: std::string UserID  [调用点 9]
+
+[P2] 返回 const 容器值类型（WARN）：0 条
+
+[P3] 循环体内 std::endl（WARN）：0 条
+
+[P4] 热路径循环体内字符串追加（INFO）：58 条
+      application/Core/CallbackManager.cpp:967  j_escape()
+      application/Core/CallbackManager.cpp:968  j_escape()
+      application/Core/CallbackManager.cpp:969  j_escape()
+      application/Core/CallbackManager.cpp:970  j_escape()
+      application/Core/CallbackManager.cpp:971  j_escape()
+      application/Core/CallbackManager.cpp:973  j_escape()
+      application/Core/CallbackManager.cpp:993  j_escape()
+      application/Core/CallbackManager.cpp:994  j_escape()
+      application/Core/CallbackManager.cpp:995  j_escape()
+      application/Core/CallbackManager.cpp:996  j_escape()
+      application/Core/CallbackManager.cpp:997  j_escape()
+      application/Core/CallbackManager.cpp:999  j_escape()
+      application/Core/CallbackManager.cpp:1000  j_escape()
+      application/Core/CallbackManager.cpp:1002  j_escape()
+      application/Core/ClientInstance.cpp:262  BaseTick()
+      application/Core/NeoLib.cpp:125  jstr()
+      application/Core/NeoLib.cpp:126  jstr()
+      application/Core/NeoLib.cpp:127  jstr()
+      application/Core/NeoLib.cpp:128  jstr()
+      application/Core/NeoLib.cpp:129  jstr()
+      application/Core/NeoLib.cpp:130  jstr()
+      application/Core/NeoLib.cpp:131  jstr()
+      application/Core/NeoLib.cpp:133  jstr()
+      application/Core/NeoLib.cpp:884  nbt_tag_to_json()
+      application/Core/NeoLib.cpp:891  nbt_tag_to_json()
+      application/Core/NeoLib.cpp:898  nbt_tag_to_json()
+      application/Core/NeoLib.cpp:905  nbt_tag_to_json()
+      application/Core/NeoLib.cpp:1347  GetAllOnlinePlayers()
+      application/Core/NeoLib.cpp:1349  GetAllOnlinePlayers()
+      application/Core/NeoLib.cpp:1871  log_resp_containers()
+      application/Core/NeoLib.cpp:1874  log_resp_containers()
+      application/Core/NeoLib.cpp:1877  log_resp_containers()
+      application/Core/NeoLib.cpp:2853  RequestStructure()
+      application/Core/NeoLib.cpp:2858  RequestStructure()
+      application/Core/NeoLib.cpp:2862  RequestStructure()
+      application/Core/NeoLib.cpp:2874  RequestStructure()
+      application/Core/NeoLib.cpp:3193  NeoBlockNbtSchema()
+      application/Core/NeoLib.cpp:3348  NeoPlaceNbtBlock()
+      application/Network/ConnectInstance.cpp:194  sampleLinkReport()
+      application/Network/LinkStats.cpp:47  JsonEscape()
+      application/Network/LinkStats.cpp:48  JsonEscape()
+      application/Network/LinkStats.cpp:49  JsonEscape()
+      application/Network/LinkStats.cpp:50  JsonEscape()
+      application/Network/LinkStats.cpp:51  JsonEscape()
+      application/Network/LinkStats.cpp:54  JsonEscape()
+      application/Network/LinkStats.cpp:56  JsonEscape()
+      application/Python/PythonWrapperCallback.h:62  trySnapshotHandlers()
+      application/Python/py_prism_game.cpp:43  prism_escape_json_str()
+      application/Python/py_prism_game.cpp:44  prism_escape_json_str()
+      application/Python/py_prism_game.cpp:45  prism_escape_json_str()
+      application/Python/py_prism_game.cpp:46  prism_escape_json_str()
+      application/Python/py_prism_game.cpp:47  prism_escape_json_str()
+      application/Python/py_prism_game.cpp:48  prism_escape_json_str()
+      application/Python/py_prism_game.cpp:49  prism_escape_json_str()
+      application/Python/py_prism_game.cpp:53  prism_escape_json_str()
+      application/Python/py_prism_game.cpp:261  prism_send_lines()
+      application/Python/py_prism_game.cpp:271  prism_send_lines()
+      application/Python/py_prism_game.cpp:652  prism_get_item()
+
+[P5] 热路径函数体内堆分配（INFO）：20 条
+      application/Core/CallbackManager.cpp:232  onNetworkSetting()  std::make_unique<
+      application/Core/NeoLib.cpp:84  strdup_alloc()  malloc(
+      application/Core/NeoLib.cpp:357  dup_malloc()  malloc(
+      application/Core/NeoLib.cpp:364  bytes_malloc()  malloc(
+      application/Core/NeoLib.cpp:1062  NeoWaitPlayerChat()  std::make_shared<
+      application/Core/NeoLib.cpp:1583  run_item_stack_txn()  std::make_shared<
+      application/Network/ConnectInstance.cpp:638  AESInitialize()  std::make_unique<
+      application/Network/ConnectInstance.cpp:712  Connect()  new S
+      application/Network/ConnectInstance.cpp:735  HandlePacket()  std::make_shared<
+      application/Packets/PacketBuffer.h:85  sealActiveLocked()  std::make_shared<
+      application/Python/PythonWrapperCallback.h:74  invokeHandlersSnapshot()  std::make_shared<
+      application/Python/engine.cpp:3631  raknet_get_client()  new C
+      application/Python/py_neolib.cpp:33  py_to_cstr()  malloc(
+
+结论：扫描完成（报告型，不判红）。P1 热路径命中需优先复核。
